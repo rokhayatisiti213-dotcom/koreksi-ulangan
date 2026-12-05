@@ -6,7 +6,7 @@ body{font-family:Arial;background:#fef9f3;margin:0;padding:15px;color:#333}
 h1{text-align:center;color:#5b3a1a} .card{background:#fff;border-radius:12px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0001}
 label{font-weight:bold;display:block;margin-top:10px} input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
 button{background:#8b5e3c;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold;margin-top:10px;cursor:pointer}
-button.green{background:#2e7d32} button.blue{background:#1565c0}
+button.green{background:#2e7d32} button.blue{background:#1565c0} button.orange{background:#ef6c00}
 table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid #ddd;padding:6px;text-align:center}
 .merah{background:#ffcccc;color:#c00;font-weight:bold} .hijau{background:#d4edda}
 img{max-width:100%;border-radius:10px;margin-top:8px}
@@ -25,8 +25,13 @@ img{max-width:100%;border-radius:10px;margin-top:8px}
 <label>Jumlah PG (maks 30)</label><input id="jPG" type="number" value="10" max="30" onchange="buatSoal()">
 <label>Jumlah Isian (maks 15)</label><input id="jIsian" type="number" value="5" max="15" onchange="buatSoal()">
 <label>Jumlah Essay (maks 10)</label><input id="jEssay" type="number" value="2" max="10" onchange="buatSoal()">
+<label>Kunci PG Cepat (Tempel A-E)</label><input id="cepatKunci" placeholder="Contoh: ABCDEAB...">
+<button class="orange" onclick="isiCepatKunci()">⚡ ISI KUNCI PG OTOMATIS</button>
 <div id="kunciArea"></div></div>
-<div class="card"><h3>2. Jawaban Santri</h3><div id="jawabArea"></div></div>
+<div class="card"><h3>2. Jawaban Santri</h3>
+<label>Jawaban PG Cepat (Tempel A-E)</label><input id="cepatJawab" placeholder="Contoh: ABCDEAB...">
+<button class="orange" onclick="isiCepatJawab()">⚡ ISI JAWABAN PG OTOMATIS</button>
+<div id="jawabArea"></div></div>
 <div class="card"><h3>3. Nilai Essay (diisi Guru)</h3><div id="essayNilai"></div>
 <button class="green" onclick="koreksi()">✅ KOREKSI OTOMATIS</button>
 <div id="hasil"></div>
@@ -44,12 +49,22 @@ function buatSoal(){
  let is=Math.min(15,+document.getElementById('jIsian').value||0);
  let es=Math.min(10,+document.getElementById('jEssay').value||0);
  let k='',j='',e='';
- for(let i=1;i<=pg;i++){k+=`<label>Kunci PG ${i}</label><select id="kPG${i}"><option>A</option><option>B</option><option>C</option><option>D</option></select>`; j+=`<label>Jawaban Santri PG ${i}</label><select id="jPG${i}"><option value="">- Kosong -</option><option>A</option><option>B</option><option>C</option><option>D</option></select>`;}
+ for(let i=1;i<=pg;i++){k+=`<label>Kunci PG ${i}</label><select id="kPG${i}"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>`; j+=`<label>Jawaban Santri PG ${i}</label><select id="jPG${i}"><option value="">- Kosong -</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>`;}
  for(let i=1;i<=is;i++){k+=`<label>Kunci Isian ${i}</label><input id="kIS${i}" placeholder="jawaban benar">`; j+=`<label>Jawaban Santri Isian ${i}</label><input id="jIS${i}" placeholder="jawaban santri">`;}
  for(let i=1;i<=es;i++){e+=`<label>Nilai Essay ${i} (0-100)</label><input id="nES${i}" type="number" value="0">`;}
  document.getElementById('kunciArea').innerHTML=k;
  document.getElementById('jawabArea').innerHTML=j;
  document.getElementById('essayNilai').innerHTML=e;
+}
+function isiCepatKunci(){
+ let s=(document.getElementById('cepatKunci').value||'').toUpperCase().replace(/[^A-E]/g,'');
+ for(let i=0;i<s.length;i++){let el=document.getElementById('kPG'+(i+1)); if(el) el.value=s[i];}
+ alert('Kunci terisi: '+s.length+' soal');
+}
+function isiCepatJawab(){
+ let s=(document.getElementById('cepatJawab').value||'').toUpperCase().replace(/[^A-E]/g,'');
+ for(let i=0;i<s.length;i++){let el=document.getElementById('jPG'+(i+1)); if(el) el.value=s[i];}
+ alert('Jawaban terisi: '+s.length+' soal');
 }
 function preview(ev){let r=new FileReader();r.onload=e=>{let im=document.getElementById('prev');im.src=e.target.result;im.style.display='block'};r.readAsDataURL(ev.target.files[0])}
 let nilaiAkhir=0, benar=0, salah=0;
