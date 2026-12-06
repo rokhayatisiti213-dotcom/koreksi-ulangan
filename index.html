@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Koreksi Ulangan Santri - Skor Manual 1-4 & Esai Max 10</title>
+<title>Koreksi Ulangan Santri - Simpel</title>
 <style>
 body{font-family:Arial;background:#fef9f3;margin:0;padding:15px;color:#333}
 h1{text-align:center;color:#5b3a1a} .card{background:#fff;border-radius:12px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #0001}
@@ -12,7 +12,6 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{border:1px solid
 .check{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0} .check label{font-weight:normal;background:#f5f5f5;padding:8px 10px;border-radius:8px;display:flex;gap:4px;align-items:center;margin:0;cursor:pointer} .check input{width:auto;margin:0}
 .row{display:flex;gap:8px;align-items:end} .row>div{flex:1}
 .total{ background:#fff3e0; padding:10px; border-radius:10px; text-align:center; font-weight:bold; margin-top:10px}
-img{max-width:100%;border-radius:10px;margin-top:8px}
 </style></head><body>
 <h1>📝 Koreksi Ulangan Santri</h1>
 <div class="card">
@@ -23,9 +22,10 @@ img{max-width:100%;border-radius:10px;margin-top:8px}
 <label>Nama Santri</label><input id="santri" placeholder="Nama santri">
 <label>KKM</label><input id="kkm" value="75" type="number">
 </div>
-<div class="card"><h3>1. Kunci Jawaban</h3>
+
+<div class="card"><h3>1. PG - Otomatis + MCMA</h3>
 <label>Jumlah PG (maks 30)</label><input id="jPG" type="number" value="25" max="30" onchange="buatSoal()">
-<label>Jumlah Isian (maks 15)</label><input id="jIsian" type="number" value="0" max="15" onchange="buatSoal()">
+<label>Jumlah Isian (maks 15)</label><input id="jIsian" type="number" value="5" max="15" onchange="buatSoal()">
 <label>Jumlah Essay (maks 10)</label><input id="jEssay" type="number" value="10" max="10" onchange="buatSoal()">
 <div class="total" id="totalMax">Total Skor Maksimal: -</div>
 <label>Kunci PG Cepat - Pisahkan dengan /</label><input id="cepatKunci" placeholder="Contoh: B / ACD / B / A / C">
@@ -33,18 +33,32 @@ img{max-width:100%;border-radius:10px;margin-top:8px}
 <label>Skor PG Cepat - Pisahkan dengan koma (1 sampai 4)</label><input id="cepatSkorPG" placeholder="Contoh: 1,1,1,1,1,3,3,1,3,3">
 <button class="orange" onclick="isiCepatSkorPG()">⚡ ISI SKOR PG OTOMATIS (1-4)</button>
 <div id="kunciArea"></div></div>
-<div class="card"><h3>2. Jawaban Santri</h3>
+
+<div class="card"><h3>2. Jawaban Santri PG</h3>
 <label>Jawaban PG Cepat - Pisahkan dengan /</label><input id="cepatJawab" placeholder="Contoh: B / AC / B / A / C">
 <button class="orange" onclick="isiCepatJawab()">⚡ ISI JAWABAN PG OTOMATIS</button>
 <div id="jawabArea"></div></div>
-<div class="card"><h3>3. Essay - Skor Maksimal per Soal (Maks 10)</h3>
-<label>Skor Maks Essay Cepat - Pisahkan dengan koma</label><input id="cepatSkorEsai" placeholder="Contoh: 8,5,5,6,6,10,5,5,8,7">
-<button class="orange" onclick="isiCepatSkorEsai()">⚡ ISI SKOR MAKS ESAI OTOMATIS</button>
-<div id="essayNilai"></div>
+
+<div class="card"><h3>3. Isian - Guru Langsung Kasih Skor (Maks 10)</h3>
+<p style="font-size:13px">Lihat kertas santri, langsung isi Skor Didapat. 10 = benar, 5 = agak mirip, 0 = salah. Nggak usah ketik jawaban santri.</p>
+<label>Skor Maks Isian Cepat - Pisahkan dengan koma</label><input id="cepatSkorIsian" placeholder="Contoh: 10,10,10,10,10">
+<button class="orange" onclick="isiCepatSkorIsian()">⚡ ISI SKOR MAKS ISIAN</button>
+<label>Skor Didapat Isian Cepat - Pisahkan dengan koma</label><input id="cepatNilaiIsian" placeholder="Contoh: 10,5,0,10,5">
+<button class="orange" onclick="isiCepatNilaiIsian()">⚡ ISI NILAI ISIAN</button>
+<div id="isianArea"></div></div>
+
+<div class="card"><h3>4. Esai - Guru Langsung Kasih Skor (Maks 10)</h3>
+<p style="font-size:13px">Sama kayak isian. Baca kertas santri, langsung isi Skor Didapat. 10 = benar, 5 = agak mirip, 0 = salah.</p>
+<label>Skor Maks Esai Cepat - Pisahkan dengan koma</label><input id="cepatSkorEsai" placeholder="Contoh: 10,10,10,10,10,10,10,10,10,10">
+<button class="orange" onclick="isiCepatSkorEsai()">⚡ ISI SKOR MAKS ESAI</button>
+<label>Skor Didapat Esai Cepat - Pisahkan dengan koma</label><input id="cepatNilaiEsai" placeholder="Contoh: 10,5,8,10,0,7,10,5,8,10">
+<button class="orange" onclick="isiCepatNilaiEsai()">⚡ ISI NILAI ESAI</button>
+<div id="essayArea"></div>
 <button class="green" onclick="koreksi()">✅ KOREKSI OTOMATIS</button>
 <div id="hasil"></div>
 <label>Ubah Nilai Akhir Manual (keputusan guru)</label><input id="nilaiManual" type="number" placeholder="Kosongkan jika sesuai">
 <button class="blue" onclick="simpan()">💾 SIMPAN KE REKAP</button></div>
+
 <div class="card"><h3>📊 Rekap Nilai Per Kelas</h3>
 <button onclick="downloadCSV()">⬇️ DOWNLOAD REKAP (Excel/CSV)</button>
 <button onclick="window.print()">🖨️ PRINT REKAP</button>
@@ -61,18 +75,21 @@ function buatSoal(){
  let pg=Math.min(30,+document.getElementById('jPG').value||0);
  let is=Math.min(15,+document.getElementById('jIsian').value||0);
  let es=Math.min(10,+document.getElementById('jEssay').value||0);
- let k='',j='',e='';
+ let k='',j='',isArea='',esArea='';
  for(let i=1;i<=pg;i++){
-   k+=`<div class="row"><div><label>Kunci PG ${i} - Bisa centang >1</label>`+checkHTML('kPG',i)+`</div><div style="max-width:110px"><label>Skor PG ${i} (1-4)</label><select id="sPG${i}" onchange="hitungTotal()"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>`;
+   k+=`<div class="row"><div><label>Kunci PG ${i} - Bisa centang >1 (MCMA)</label>`+checkHTML('kPG',i)+`</div><div style="max-width:110px"><label>Skor PG ${i} (1-4)</label><select id="sPG${i}" onchange="hitungTotal()"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>`;
    j+=`<label>Jawaban Santri PG ${i}</label>`+checkHTML('jPG',i);
  }
- for(let i=1;i<=is;i++){k+=`<div class="row"><div><label>Kunci Isian ${i}</label><input id="kIS${i}" placeholder="jawaban benar"></div><div style="max-width:110px"><label>Skor Isian ${i}</label><input id="sIS${i}" type="number" value="2" min="1" max="10" onchange="hitungTotal()"></div></div>`; j+=`<label>Jawaban Santri Isian ${i}</label><input id="jIS${i}" placeholder="jawaban santri">`;}
+ for(let i=1;i<=is;i++){
+   isArea+=`<div class="row"><div><label>Isian ${i} - Skor Didapat (Guru Isi)</label><input id="nIS${i}" type="number" value="0" min="0" max="10" placeholder="0, 5, 10"></div><div style="max-width:130px"><label>Skor Maks Isian ${i}</label><input id="sIS${i}" type="number" value="10" min="1" max="10" onchange="hitungTotal()"></div></div>`;
+ }
  for(let i=1;i<=es;i++){
-   e+=`<div class="row"><div><label>Nilai Essay ${i} - Diisi Guru (0 s/d Skor Maks)</label><input id="nES${i}" type="number" value="0" min="0" max="10"></div><div style="max-width:130px"><label>Skor Maks Essay ${i} (Max 10)</label><input id="sES${i}" type="number" value="10" min="1" max="10" onchange="hitungTotal()"></div></div>`;
+   esArea+=`<div class="row"><div><label>Esai ${i} - Skor Didapat (Guru Isi)</label><input id="nES${i}" type="number" value="0" min="0" max="10" placeholder="0, 5, 10"></div><div style="max-width:130px"><label>Skor Maks Esai ${i}</label><input id="sES${i}" type="number" value="10" min="1" max="10" onchange="hitungTotal()"></div></div>`;
  }
  document.getElementById('kunciArea').innerHTML=k;
  document.getElementById('jawabArea').innerHTML=j;
- document.getElementById('essayNilai').innerHTML=e;
+ document.getElementById('isianArea').innerHTML=isArea;
+ document.getElementById('essayArea').innerHTML=esArea;
  hitungTotal();
 }
 function hitungTotal(){
@@ -83,7 +100,7 @@ function hitungTotal(){
  for(let i=1;i<=pg;i++){let el=document.getElementById('sPG'+i); if(el) total+= +el.value||0;}
  for(let i=1;i<=is;i++){let el=document.getElementById('sIS'+i); if(el) total+= +el.value||0;}
  for(let i=1;i<=es;i++){let el=document.getElementById('sES'+i); if(el) total+= +el.value||0;}
- document.getElementById('totalMax').innerText='Total Skor Maksimal: '+total+'  |  PG 1-4, Esai Maks 10';
+ document.getElementById('totalMax').innerText='Total Skor Maksimal: '+total;
  return total;
 }
 function setCheck(prefix, idx, str){ ['A','B','C','D','E'].forEach(l=>{let el=document.getElementById(prefix+idx+'_'+l); if(el) el.checked=str.includes(l);}); }
@@ -100,11 +117,15 @@ function isiCepatSkorPG(){
  parts.forEach((v,i)=>{let el=document.getElementById('sPG'+(i+1)); if(el) el.value=v;});
  hitungTotal(); alert('Skor PG terisi: '+parts.length+' soal (1-4)');
 }
-function isiCepatSkorEsai(){
- let parts=(document.getElementById('cepatSkorEsai').value||'').split(/[,;\s]+/).map(s=>parseInt(s)).filter(n=>n>=1&&n<=10);
- parts.forEach((v,i)=>{let el=document.getElementById('sES'+(i+1)); if(el) el.value=v;});
- hitungTotal(); alert('Skor Maks Esai terisi: '+parts.length+' soal (Maks 10)');
+function isiCepatList(inputId, prefix, max){
+ let parts=(document.getElementById(inputId).value||'').split(/[,;\s]+/).map(s=>parseFloat(s)).filter(n=>!isNaN(n)&&n>=0&&n<=max);
+ parts.forEach((v,i)=>{let el=document.getElementById(prefix+(i+1)); if(el) el.value=v;});
+ hitungTotal(); alert('Terisi: '+parts.length+' soal');
 }
+function isiCepatSkorIsian(){ isiCepatList('cepatSkorIsian','sIS',10); }
+function isiCepatNilaiIsian(){ isiCepatList('cepatNilaiIsian','nIS',10); }
+function isiCepatSkorEsai(){ isiCepatList('cepatSkorEsai','sES',10); }
+function isiCepatNilaiEsai(){ isiCepatList('cepatNilaiEsai','nES',10); }
 function getCheck(prefix,i){ let arr=[]; ['A','B','C','D','E'].forEach(l=>{let el=document.getElementById(prefix+i+'_'+l); if(el&&el.checked) arr.push(l);}); return arr; }
 let nilaiAkhir=0, poinPG=0, poinIsian=0, poinEssay=0, maxTotal=0;
 function koreksi(){
@@ -121,30 +142,29 @@ function koreksi(){
    let skor=0;
    if(kunci.length>0){ skor=Math.max(0, (benar - salah)/kunci.length * skorMax); }
    poinPG+=skor;
-   detail+=`PG ${i}: Kunci ${kunci.join(',')||'-'} (Skor ${skorMax}) | Jawab ${jawab.join(',')||'Kosong'} | Benar ${benar}, Salah ${salah} => ${skor.toFixed(1)}<br>`;
+   detail+=`PG ${i}: Kunci ${kunci.join(',')||'-'} (Skor ${skorMax}) | Jawab ${jawab.join(',')||'Kosong'} => ${skor.toFixed(1)}<br>`;
  }
  for(let i=1;i<=is;i++){
-   let skorMax=+document.getElementById('sIS'+i).value||2; maxIsian+=skorMax;
-   let k=(document.getElementById('kIS'+i).value||'').toLowerCase().trim();
-   let j=(document.getElementById('jIS'+i).value||'').toLowerCase().trim();
-   if(j&&j==k){poinIsian+=skorMax; detail+=`Isian ${i}: ✅ Benar => ${skorMax}<br>`}else{detail+=`Isian ${i}: ❌ Salah => 0<br>`}
+   let skorMax=Math.min(10,Math.max(1,+document.getElementById('sIS'+i).value||10)); maxIsian+=skorMax;
+   let v=Math.min(skorMax, Math.max(0, +document.getElementById('nIS'+i).value||0));
+   poinIsian+=v; detail+=`Isian ${i}: Guru kasih ${v} / ${skorMax}<br>`;
  }
  for(let i=1;i<=es;i++){
    let skorMax=Math.min(10,Math.max(1,+document.getElementById('sES'+i).value||10)); maxEssay+=skorMax;
    let v=Math.min(skorMax, Math.max(0, +document.getElementById('nES'+i).value||0));
-   poinEssay+=v; detail+=`Essay ${i}: Dapat ${v} / ${skorMax}<br>`;
+   poinEssay+=v; detail+=`Esai ${i}: Guru kasih ${v} / ${skorMax}<br>`;
  }
  maxTotal=maxPG+maxIsian+maxEssay;
  let dapatTotal=poinPG+poinIsian+poinEssay;
  nilaiAkhir = maxTotal? Math.round(dapatTotal/maxTotal*100):0;
  let kkm=+document.getElementById('kkm').value||75;
- document.getElementById('hasil').innerHTML=`<div class="${nilaiAkhir<kkm?'merah':'hijau'}" style="padding:12px;border-radius:10px;margin-top:10px"><b>PG: ${poinPG.toFixed(1)}/${maxPG} | Isian: ${poinIsian}/${maxIsian} | Esai: ${poinEssay.toFixed(1)}/${maxEssay}</b><br><b>Total Poin: ${dapatTotal.toFixed(1)} / ${maxTotal}</b><br><h2>NILAI AKHIR: ${nilaiAkhir} ${nilaiAkhir<kkm?' - DI BAWAH KKM 🔴':' - TUNTAS 🟢'}</h2><div style="font-size:12px">Rumus: Total Poin / Total Maksimal x 100. Kalau totalnya 100, nilai = poin langsung.</div></div><div style="font-size:13px;margin-top:8px">${detail}</div>`;
+ document.getElementById('hasil').innerHTML=`<div class="${nilaiAkhir<kkm?'merah':'hijau'}" style="padding:12px;border-radius:10px;margin-top:10px"><b>PG: ${poinPG.toFixed(1)}/${maxPG} | Isian: ${poinIsian.toFixed(1)}/${maxIsian} | Esai: ${poinEssay.toFixed(1)}/${maxEssay}</b><br><b>Total Poin: ${dapatTotal.toFixed(1)} / ${maxTotal}</b><br><h2>NILAI AKHIR: ${nilaiAkhir} ${nilaiAkhir<kkm?' - DI BAWAH KKM 🔴':' - TUNTAS 🟢'}</h2><div style="font-size:12px">Rumus: Total Poin / Total Maksimal x 100.</div></div><div style="font-size:13px;margin-top:8px">${detail}</div>`;
  document.getElementById('nilaiManual').value=nilaiAkhir;
 }
 function simpan(){
  let nilai = +document.getElementById('nilaiManual').value || nilaiAkhir;
  let kkm=+document.getElementById('kkm').value||75;
- data.push({tanggal:document.getElementById('tanggal').value, mapel:document.getElementById('mapel').value, guru:document.getElementById('guru').value, kelas:document.getElementById('kelas').value, santri:document.getElementById('santri').value, poinPG:poinPG.toFixed(1), poinIsian, poinEssay:poinEssay.toFixed(1), total:maxTotal, nilai, kkm});
+ data.push({tanggal:document.getElementById('tanggal').value, mapel:document.getElementById('mapel').value, guru:document.getElementById('guru').value, kelas:document.getElementById('kelas').value, santri:document.getElementById('santri').value, poinPG:poinPG.toFixed(1), poinIsian:poinIsian.toFixed(1), poinEssay:poinEssay.toFixed(1), total:maxTotal, nilai, kkm});
  localStorage.setItem('rekapNilai',JSON.stringify(data)); tampil(); alert('Tersimpan! Nilai: '+nilai);
 }
 function tampil(){
